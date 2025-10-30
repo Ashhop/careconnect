@@ -1,0 +1,15 @@
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title text-primary">{{ donor.user.username }}</h5>
+        <p class="card-text mb-0">
+            <span class="fw-bold">Email:</span> {{ donor.user.email }}<br>
+            <span class="fw-bold">Phone:</span> {{ donor.phone }}<br>
+            <span class="fw-bold">Address:</span> {{ donor.address }}
+        </p>
+        <hr>
+        <p>
+            <span class="fw-bold">Total Donations:</span> ₹{{ donor_total }}<br>
+            <span class="fw-bold">Latest Purpose:</span> {% if donor.donations.last %}{{ donor.donations.last.purpose }}{% else %}N/A{% endif %}
+        </p>
+    </div>
+</div>

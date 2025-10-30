@@ -1,0 +1,59 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<h2 class="mb-4 text-primary text-center">CareConnect Transparency Summary</h2>
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card p-3 shadow">
+            <h5 class="text-success mb-2">Total Donations</h5>
+            <p class="display-6">₹{{ total_donations }}</p>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card p-3 shadow">
+            <h5 class="text-danger mb-2">Total Expenses</h5>
+            <p class="display-6">₹{{ total_expenses }}</p>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <h5 class="mb-2">Donations by Donor</h5>
+        <canvas id="donationChart"></canvas>
+    </div>
+    <div class="col-md-6">
+        <h5 class="mb-2">Expenses Breakdown</h5>
+        <canvas id="expenseChart"></canvas>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const donationData = {
+        labels: [{% for d in donation_chart_data %}'{{ d.label }}',{% endfor %}],
+        datasets: [{
+            label: 'Donations',
+            data: [{% for d in donation_chart_data %}{{ d.amount }},{% endfor %}],
+            backgroundColor: "#2563eb",
+        }]
+    };
+    const expenseData = {
+        labels: [{% for e in expense_chart_data %}'{{ e.label }}',{% endfor %}],
+        datasets: [{
+            label: 'Expenses',
+            data: [{% for e in expense_chart_data %}{{ e.amount }},{% endfor %}],
+            backgroundColor: "#f87171",
+        }]
+    };
+    new Chart(document.getElementById('donationChart'), {
+        type: 'bar',
+        data: donationData,
+        options: {responsive:true}
+    });
+    new Chart(document.getElementById('expenseChart'), {
+        type: 'bar',
+        data: expenseData,
+        options: {responsive:true}
+    });
+</script>
+{% endblock %}

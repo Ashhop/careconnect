@@ -1,0 +1,51 @@
+body {
+    background-color: #f5f8fa;
+}
+
+.navbar {
+    background-color: #eef2f6 !important;
+}
+
+.text-primary, .navbar-brand {
+    color: #2563eb !important;
+}
+
+.btn-primary, .bg-primary {
+    background: #2563eb !important;
+    border: none;
+    color: white !important;
+}
+
+.card-title, .text-primary {
+    color: #2563eb;
+}
+
+footer {
+    font-size: 1rem;
+    color: #2563eb;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+input.form-control, select.form-control {
+    border-radius: 6px;
+    margin-bottom: 0.5em;
+}
+
+.display-6 {
+    color: #2563eb;
+}
+
+.alert-warning {
+    background-color: #ffeaea;
+    color: #ed365b;
+}
+
+/* Navbar brand logo styling */
+.navbar-brand img {
+    height: 28px;
+    width: auto;
+    vertical-align: middle;
+}

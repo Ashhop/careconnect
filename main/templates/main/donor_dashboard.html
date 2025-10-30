@@ -1,0 +1,37 @@
+{% extends 'main/base.html' %}
+{% block content %}
+<div class="container">
+  <h2 class="mb-4 text-primary">Welcome, {{ donor.user.username }}</h2>
+  
+  <div class="mb-3">
+    <p><strong>Phone:</strong> {{ donor.phone }}</p>
+    <p><strong>Address:</strong> {{ donor.address }}</p>
+    <p><strong>Total Donated:</strong> ₹{{ total_donated }}</p>
+  </div>
+
+  <h3 class="mt-5 mb-3">Your Donations and Usage</h3>
+  {% if donations %}
+    <div class="list-group">
+      {% for entry in donation_usage %}
+        <div class="list-group-item mb-3 shadow-sm rounded">
+          <h5 class="mb-2">Donation: ₹{{ entry.donation.amount }} on {{ entry.donation.date }}</h5>
+          <p><strong>Purpose:</strong> {{ entry.donation.purpose }}</p>
+          <p><strong>Total Expenses Used:</strong> ₹{{ entry.total_expenses }}</p>
+          <h6>Expenses Breakdown</h6>
+          {% if entry.expenses %}
+            <ul>
+              {% for expense in entry.expenses %}
+                <li>₹{{ expense.amount }} - {{ expense.description }} on {{ expense.date }}</li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p>No expenses recorded for this donation.</p>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>You have not made any donations yet.</p>
+  {% endif %}
+</div>
+{% endblock %}
